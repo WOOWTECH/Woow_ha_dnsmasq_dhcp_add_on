@@ -1,6 +1,6 @@
-last_sync: 2026-12-18T03:21:00Z
+last_sync: 2026-12-19T03:20:14Z
 upstream_url: https://github.com/f18m/ha-addon-dnsmasq-dhcp
 upstream_branch: main
-upstream_commit: b9f3f5dc0fc16d8e430d4292f9633ffee4fefcdb
+upstream_commit: ea4a894678b2b69734e7f6569ee2decec6a11736
 addon_dir: dnsmasq-dhcp
 mirror_image_prefix: ghcr.io/woowtech/ha-mirror-
