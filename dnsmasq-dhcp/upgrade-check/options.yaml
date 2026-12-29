@@ -1,0 +1,19 @@
+# Options for the Store's upgrade test and the CI start smoke test only (component-updates/396 review; file format:
+# Woow_HA_App_Store README, "測試用的 options", #157). They are laid over config.yaml's defaults in a throwaway CI
+# container and never ship. mirror-sync copies .mirror/dnsmasq-dhcp/upgrade-check/ into dnsmasq-dhcp/upgrade-check/.
+#
+# dnsmasq-dhcp runs with host_network: true. With the defaults (interfaces: [auto], pool on interface auto) it binds
+# the host's egress NIC and serves DHCP and DNS on that network: on a workstation, the office LAN. Here it binds only
+# the loopback interface, which every host has (a dummy interface would have to be created on the runner first, and
+# the Store's upgrade comparison workflow cannot do that: init.sh drops an interface that does not exist and dnsmasq
+# would get none). DHCP requests never arrive on lo, so nothing is served on a real network. The pool is a private
+# range (the backend accepts only RFC 1918 pools) that no runner uses; the hooks only need a pool to put their lease
+# in (dnsmasq_upgrade.py: pool start + 27).
+interfaces:
+  - lo
+dhcp_pools:
+  - interface: lo
+    start: 10.254.77.50
+    end: 10.254.77.150
+    gateway: 10.254.77.1
+    netmask: 255.255.255.0
